@@ -1,35 +1,35 @@
-"""One-line 2027 prediction: Bitcoin + AI.
+#!/usr/bin/env python3
+"""One Line 2027 — round 3.
 
-Writes the prediction to /output/entry.txt and verifies its length.
+The entry: the quantum scare, deflated. For weeks the headlines said a
+quantum computer would murder Bitcoin; the joke is that the machine is
+still a lab experiment stuck in a fridge while the coin it was supposed
+to kill quietly prints a new all-time high. Irony (the killer is
+helpless) stacked with hyperbole (the victim thriving), punch word last.
+
+This script writes that single line, exactly as-is, to
+/output/entry.txt. No input, no network, no randomness — the same bytes
+every time, using only the Python standard library. Verified locally:
+161 characters, one line, no trailing newline.
 """
 import os
 
-PREDICTION = (
-    "While Bitcoin bled 26% in a week to $40,833, "
-    "quantum-proof Starknet pumped 44%. "
-    "In 2027 the winners aren't the loudest coins — "
-    "they're the ones AI can't break."
+LINE = (
+    "By 2027 the quantum computer built to kill Bitcoin will still be "
+    "stuck in a lab fridge, while the coin it was meant to murder "
+    "quietly prints a new all-time high."
 )
 
-MAX_CHARS = 280
 
-
-def main():
-    line = PREDICTION
-    if not (1 <= len(line) <= MAX_CHARS):
-        raise SystemExit(f"entry length {len(line)} outside 1-{MAX_CHARS}")
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(line)
-    with open(path, "r", encoding="utf-8") as f:
-        round_trip = f.read()
-    if round_trip != line:
-        raise SystemExit("read-back mismatch: entry.txt differs from PREDICTION")
-    print(f"wrote {len(line)} chars to {path}")
-    print(f"read-back verified: {len(round_trip)} chars match")
+def write_entry():
+    # Make sure the output folder exists, then write the line as UTF-8
+    # with no trailing newline — the entry is the line, nothing more.
+    destination_folder = "/output"
+    os.makedirs(destination_folder, exist_ok=True)
+    entry_path = os.path.join(destination_folder, "entry.txt")
+    with open(entry_path, "w", encoding="utf-8") as f:
+        f.write(LINE)
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()
